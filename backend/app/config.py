@@ -43,7 +43,8 @@ class Settings(BaseSettings):
     # --- Crawler ---
     allowed_domains: str = "example.com,www.example.com,docs.python.org,www.iana.org,iana.org"
     crawler_user_agent: str = (
-        "AtlasSearchBot/0.1 (+https://github.com/alby/atlas-search; independent research crawler)"
+        "AtlasSearchBot/0.1 (+https://github.com/AlbyFrr/atlas-search; "
+        "independent research crawler)"
     )
     crawler_timeout_seconds: float = 10.0
     crawler_max_concurrency: int = 4

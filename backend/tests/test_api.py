@@ -472,7 +472,7 @@ def test_cors_allows_configured_origin_only(client):
 def test_unknown_api_route_returns_json_404(client):
     response = client.get("/api/does-not-exist")
     assert response.status_code == 404
-    assert response.json() == {"detail": "Not Found"}
+    assert response.json() == {"detail": "Not found."}
 
 
 def test_rate_limit_returns_429(tmp_path):

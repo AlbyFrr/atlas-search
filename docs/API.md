@@ -335,7 +335,7 @@ Asks a queued/running job to stop and waits briefly. Returns the updated job wit
   "allowed_domains": ["example.com", "www.example.com", "docs.python.org", "www.iana.org", "iana.org"],
   "max_pages_limit": 200,
   "max_depth_limit": 4,
-  "crawler_user_agent": "AtlasSearchBot/0.1 (+https://github.com/alby/atlas-search; independent research crawler)"
+  "crawler_user_agent": "AtlasSearchBot/0.1 (+https://github.com/AlbyFrr/atlas-search; independent research crawler)"
 }
 ```
 
