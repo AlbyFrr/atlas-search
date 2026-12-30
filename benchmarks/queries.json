@@ -1,0 +1,26 @@
+{
+  "name": "Atlas Search mini benchmark queries",
+  "description": "18 queries with hand-written relevance judgments (document ids from corpus.json). Judgments are partial: they mark the documents that clearly answer each query, not every acceptable document.",
+  "queries": [
+    { "id": "q01", "query": "how does an inverted index work", "relevant": ["d01", "d02"] },
+    { "id": "q02", "query": "bm25 term frequency saturation", "relevant": ["d02"] },
+    { "id": "q03", "query": "robots.txt rules for crawlers", "relevant": ["d05", "d04"] },
+    { "id": "q04", "query": "python asyncio event loop", "relevant": ["d06"] },
+    { "id": "q05", "query": "postgresql b-tree index", "relevant": ["d09"] },
+    { "id": "q06", "query": "growing tomatoes in containers", "relevant": ["d10"] },
+    { "id": "q07", "query": "compost kitchen scraps", "relevant": ["d11"] },
+    { "id": "q08", "query": "pour over coffee grind size", "relevant": ["d12", "d13"] },
+    { "id": "q09", "query": "salted password hashing", "relevant": ["d15", "d14"] },
+    { "id": "q10", "query": "tls certificate authority", "relevant": ["d16"] },
+    { "id": "q11", "query": "sourdough starter feeding", "relevant": ["d21"] },
+    { "id": "q12", "query": "bicycle chain maintenance", "relevant": ["d20"] },
+    { "id": "q13", "query": "git rebase vs merge", "relevant": ["d26"] },
+    { "id": "q14", "query": "docker images layers", "relevant": ["d27"] },
+    { "id": "q15", "query": "sleep quality tips", "relevant": ["d24"] },
+    { "id": "q16", "query": "telescope aperture", "relevant": ["d18"] },
+    { "id": "q17", "query": "semantic search embeddings hybrid retrieval", "relevant": ["d28", "d01"] },
+    { "id": "q18", "query": "espresso extraction time", "relevant": ["d13"] },
+    { "id": "q19", "query": "how to keep plants alive on a balcony", "relevant": ["d10", "d11"] },
+    { "id": "q20", "query": "protect user accounts from guessing", "relevant": ["d15", "d16"] }
+  ]
+}

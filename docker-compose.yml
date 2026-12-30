@@ -1,0 +1,51 @@
+# Atlas Search - Docker Compose (single app container, SQLite storage volume).
+#
+#   echo "ATLAS_ADMIN_PASSWORD=choose-a-real-password" > .env
+#   echo "ATLAS_SECRET_KEY=$(openssl rand -hex 32)" >> .env
+#   docker compose up --build
+#
+# Optional PostgreSQL (profile "postgres"):
+#   docker compose --profile postgres up --build
+#   then set ATLAS_DATABASE_URL=postgresql+psycopg://atlas:atlas@postgres:5432/atlas
+#   and add "psycopg[binary]" to backend/pyproject.toml dependencies before building.
+
+services:
+  atlas:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: atlas-search:0.1.0
+    ports:
+      - "8000:8000"
+    environment:
+      ATLAS_ENV: production
+      ATLAS_DATABASE_URL: sqlite:////data/atlas.db
+      ATLAS_ADMIN_USERNAME: ${ATLAS_ADMIN_USERNAME:-admin}
+      ATLAS_ADMIN_PASSWORD: ${ATLAS_ADMIN_PASSWORD:?set ATLAS_ADMIN_PASSWORD in .env}
+      ATLAS_SECRET_KEY: ${ATLAS_SECRET_KEY:?set ATLAS_SECRET_KEY in .env (long random value)}
+      ATLAS_ALLOWED_DOMAINS: ${ATLAS_ALLOWED_DOMAINS:-example.com,www.example.com,docs.python.org,www.iana.org,iana.org}
+      ATLAS_CORS_ORIGINS: ${ATLAS_CORS_ORIGINS:-http://localhost:8000}
+      ATLAS_ANALYTICS_ENABLED: "true"
+    volumes:
+      - atlas-data:/data
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: atlas
+      POSTGRES_DB: atlas
+    volumes:
+      - atlas-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  atlas-data:
+  atlas-pg:

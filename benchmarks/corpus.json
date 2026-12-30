@@ -1,0 +1,202 @@
+{
+  "name": "Atlas Search mini benchmark corpus",
+  "description": "28 short, hand-written documents on varied topics, used to compare ranking functions. Not a random sample of the web.",
+  "documents": [
+    {
+      "id": "d01",
+      "url": "https://benchmark.atlas.invalid/docs/inverted-index",
+      "title": "Inverted Index",
+      "description": "How an inverted index maps terms to documents for fast retrieval.",
+      "content": "An inverted index is the core data structure of a search engine. Instead of scanning every document for a query word, the engine looks up the word in a dictionary and reads the list of documents that contain it. Each posting stores the document id, the term frequency and optionally the token positions. An inverted index makes keyword search fast even when the collection grows large, because only the posting lists of the query terms are read."
+    },
+    {
+      "id": "d02",
+      "url": "https://benchmark.atlas.invalid/docs/bm25",
+      "title": "BM25 Ranking Function",
+      "description": "Okapi BM25 scores documents with term frequency saturation and length normalization.",
+      "content": "BM25 is a ranking function used by many search engines. For each query term, BM25 multiplies the inverse document frequency by a saturated term frequency factor. The k1 parameter controls term frequency saturation, so the tenth occurrence of a word adds far less than the first. The b parameter controls length normalization, so long documents do not win just because they contain more words. BM25 usually beats plain TF-IDF on keyword queries."
+    },
+    {
+      "id": "d03",
+      "url": "https://benchmark.atlas.invalid/docs/tfidf",
+      "title": "TF-IDF Weighting",
+      "description": "Term frequency times inverse document frequency, the classic baseline.",
+      "content": "TF-IDF weights a term in a document by its term frequency multiplied by the inverse document frequency of the term in the whole collection. Rare words receive a high weight and very common words receive a low weight. TF-IDF is simple, fast and easy to explain, which is why it is still used as a baseline when evaluating newer ranking methods. Its main weakness is that document length has to be normalized by hand."
+    },
+    {
+      "id": "d04",
+      "url": "https://benchmark.atlas.invalid/docs/web-crawling",
+      "title": "Web Crawling Basics",
+      "description": "A polite crawler respects robots.txt, rate limits and approved domains.",
+      "content": "A web crawler starts from seed URLs and follows links to discover new pages. A polite crawler identifies itself with a clear user agent, waits between requests to the same host and obeys the robots.txt file of every site. It should never try to bypass logins, paywalls or anti-bot checks. Crawled HTML is normalized, duplicate URLs are removed and duplicate content is detected with a hash before indexing."
+    },
+    {
+      "id": "d05",
+      "url": "https://benchmark.atlas.invalid/docs/robots-txt",
+      "title": "robots.txt Rules for Crawlers",
+      "description": "The robots.txt file tells crawlers which paths they may request.",
+      "content": "The robots.txt file lives at the root of a website and contains groups of user agent lines followed by Allow and Disallow rules. A crawler must fetch robots.txt before other pages and follow the rules for its own user agent or the wildcard agent. If robots.txt returns a server error, a cautious crawler stops crawling the site. Crawl delay directives ask the crawler to slow down between requests."
+    },
+    {
+      "id": "d06",
+      "url": "https://benchmark.atlas.invalid/docs/python-asyncio",
+      "title": "Python asyncio Event Loop",
+      "description": "Asynchronous programming in Python with coroutines and the event loop.",
+      "content": "The Python asyncio event loop runs coroutines cooperatively on a single thread. A coroutine pauses at an await expression and lets the loop run other tasks while it waits for network input. asyncio.gather starts several tasks at once, and asyncio.Queue passes work between producers and consumers. Blocking calls such as slow database writes should be moved to a worker thread with asyncio.to_thread so the event loop stays responsive."
+    },
+    {
+      "id": "d07",
+      "url": "https://benchmark.atlas.invalid/docs/python-decorators",
+      "title": "Python Decorators Explained",
+      "description": "Wrap functions with reusable behavior using decorators.",
+      "content": "A decorator in Python is a function that takes another function and returns a new function with extra behavior. Decorators are often used for logging, caching, timing and access checks. The functools.wraps helper keeps the original function name and docstring intact. Decorators run at import time, so they must be cheap and must not hide errors from the caller."
+    },
+    {
+      "id": "d08",
+      "url": "https://benchmark.atlas.invalid/docs/sqlite-transactions",
+      "title": "SQLite Transactions and WAL Mode",
+      "description": "How SQLite keeps writes safe and lets readers work during a write.",
+      "content": "SQLite stores a whole database in one file, which makes it easy to run locally with no server. Transactions group several statements so they either all succeed or all roll back. Write-ahead logging, also called WAL mode, lets readers continue while a writer appends to the log. Setting a busy timeout helps when two connections compete for the same write lock."
+    },
+    {
+      "id": "d09",
+      "url": "https://benchmark.atlas.invalid/docs/postgresql-indexes",
+      "title": "PostgreSQL B-Tree Indexes",
+      "description": "B-tree indexes speed up equality and range queries in PostgreSQL.",
+      "content": "A B-tree index in PostgreSQL keeps keys in sorted order so the planner can answer equality and range queries without scanning the table. Indexes speed up reads but make every insert and update slightly slower because the index must be maintained. The query planner compares the estimated cost of a sequential scan with an index scan. Expression indexes and partial indexes cover special query shapes."
+    },
+    {
+      "id": "d10",
+      "url": "https://benchmark.atlas.invalid/docs/tomatoes",
+      "title": "Growing Tomatoes in Containers",
+      "description": "Practical guide to growing tomatoes on a balcony or patio.",
+      "content": "Tomatoes need at least six hours of direct sun and a container of twenty litres or more. Water the plants deeply every day in hot weather, because dry soil causes split fruit. Stake or cage the stems early and pinch off suckers to focus energy on fruit. Feed the plants with compost tea every two weeks once flowers appear."
+    },
+    {
+      "id": "d11",
+      "url": "https://benchmark.atlas.invalid/docs/composting",
+      "title": "Composting Kitchen Scraps",
+      "description": "Turn fruit and vegetable scraps into dark compost for the garden.",
+      "content": "Composting turns kitchen scraps into a dark, crumbly soil improver. Mix green material such as fruit peels and vegetable trimmings with brown material such as dry leaves or shredded cardboard. Keep the pile as moist as a squeezed sponge and turn it every week. The pile heats up as microbes break down kitchen scraps, and finished compost smells earthy."
+    },
+    {
+      "id": "d12",
+      "url": "https://benchmark.atlas.invalid/docs/pour-over-coffee",
+      "title": "Pour-Over Coffee Guide",
+      "description": "Brew a clean cup of filter coffee with a medium grind and slow pours.",
+      "content": "Pour-over coffee rewards a steady hand and a medium grind. Rinse the paper filter to remove papery taste, add coffee and a small amount of hot water to bloom the grounds for thirty seconds. Then pour in slow circles until the target weight is reached. A coarser grind slows extraction, while a finer grind makes the brew stronger and more bitter."
+    },
+    {
+      "id": "d13",
+      "url": "https://benchmark.atlas.invalid/docs/espresso",
+      "title": "Espresso Grind Size and Extraction Time",
+      "description": "Dial in espresso by adjusting grind size and extraction time.",
+      "content": "Espresso should extract in about twenty five to thirty seconds for a double shot. If the shot runs too fast and tastes sour, grind the beans finer to slow the flow. If it runs too slow and tastes bitter, grind coarser. Freshly roasted beans release carbon dioxide, so let the coffee rest for a few days after roasting before pulling espresso."
+    },
+    {
+      "id": "d14",
+      "url": "https://benchmark.atlas.invalid/docs/hashing",
+      "title": "Cryptographic Hash Functions",
+      "description": "Hash functions turn any input into a short, fixed-size fingerprint.",
+      "content": "A cryptographic hash function such as SHA-256 maps any input to a fixed length digest. Good hash functions are fast to compute, one way, and collision resistant. Hashes are used for file integrity checks, digital signatures and password storage. A plain hash is not enough for passwords, because attackers can guess common words and compare digests."
+    },
+    {
+      "id": "d15",
+      "url": "https://benchmark.atlas.invalid/docs/password-storage",
+      "title": "Storing Passwords with Salted Hashing",
+      "description": "Use a slow salted hash such as argon2 or bcrypt for passwords.",
+      "content": "Passwords must never be stored as plain text. Hash each password with a slow, salted algorithm such as argon2, bcrypt or PBKDF2. A unique random salt per password prevents attackers from reusing one precomputed table against every account. Compare hashes in constant time and add a short delay after failed login attempts to slow guessing."
+    },
+    {
+      "id": "d16",
+      "url": "https://benchmark.atlas.invalid/docs/tls-certificates",
+      "title": "TLS Certificates and Certificate Authorities",
+      "description": "How HTTPS proves a server identity with signed certificates.",
+      "content": "HTTPS uses TLS certificates to prove that a server owns a domain. A certificate authority signs the server certificate after checking domain control. Browsers trust a root store of certificate authorities and verify the chain of signatures on every connection. Expired or mismatched certificates trigger warnings, so automated renewal and monitoring keep sites reachable."
+    },
+    {
+      "id": "d17",
+      "url": "https://benchmark.atlas.invalid/docs/solar-system",
+      "title": "Planets of the Solar System",
+      "description": "A short tour from Mercury to Neptune.",
+      "content": "Eight planets orbit the Sun. Mercury and Venus are rocky and hot, while Mars shows the largest volcano in the solar system. Jupiter and Saturn are gas giants with many moons, and Uranus and Neptune are ice giants with faint rings. Pluto is classified as a dwarf planet."
+    },
+    {
+      "id": "d18",
+      "url": "https://benchmark.atlas.invalid/docs/telescopes",
+      "title": "Choosing an Amateur Telescope",
+      "description": "Aperture gathers light; the mount keeps the view steady.",
+      "content": "The most important number on a telescope is aperture, the diameter of the main mirror or lens. Larger aperture gathers more light and reveals fainter galaxies and nebulas. A steady mount matters more than high magnification for planetary and lunar observing. Small wide-field telescopes are best for beginners who want to scan the Milky Way."
+    },
+    {
+      "id": "d19",
+      "url": "https://benchmark.atlas.invalid/docs/cycling-training",
+      "title": "Cycling Endurance Training",
+      "description": "Build aerobic fitness with structured rides and recovery.",
+      "content": "Endurance training on the bicycle builds aerobic fitness through long, steady rides at conversational pace. Add one weekly interval session of short, hard efforts to raise power. Recovery is part of the plan: easy days should feel very easy. Track heart rate or power to keep zones honest and increase weekly distance by small steps."
+    },
+    {
+      "id": "d20",
+      "url": "https://benchmark.atlas.invalid/docs/bike-maintenance",
+      "title": "Bicycle Chain Care",
+      "description": "Clean, lubricate and check the bicycle chain to save drivetrain parts.",
+      "content": "A clean bicycle chain lasts much longer than a gritty one. Wipe the chain with a rag, apply a few drops of lubricant and wipe off the excess. Measure chain wear with a gauge and replace the chain before it damages the cassette. A worn chain skips gears and makes shifting feel rough."
+    },
+    {
+      "id": "d21",
+      "url": "https://benchmark.atlas.invalid/docs/sourdough",
+      "title": "Sourdough Starter Basics",
+      "description": "Feed flour and water daily to build a lively sourdough starter.",
+      "content": "A sourdough starter is a mix of flour and water that hosts wild yeast and friendly bacteria. Feed the starter with equal weights of flour and water every day at room temperature. After about a week it should double in size a few hours after feeding. A healthy starter smells mildly sour and bubbles on the surface."
+    },
+    {
+      "id": "d22",
+      "url": "https://benchmark.atlas.invalid/docs/pasta-sauces",
+      "title": "Quick Pasta Sauces",
+      "description": "Three simple sauces ready before the pasta is cooked.",
+      "content": "A good pasta sauce does not need many ingredients. Garlic, olive oil and a pinch of chili make a quick sauce, while tomatoes simmered with basil produce a bright red classic. Finish the pasta in the sauce with a splash of starchy cooking water so the sauce clings to each strand. Grated cheese goes on at the table."
+    },
+    {
+      "id": "d23",
+      "url": "https://benchmark.atlas.invalid/docs/hiking",
+      "title": "Mountain Hiking Safety",
+      "description": "Plan routes, carry layers and tell someone where you are going.",
+      "content": "Mountain hiking starts with an honest check of the weather and the route. Carry water, extra warm layers and a map even on short hikes. Tell a friend about your plan and expected return time. Turn back early when storms build, because ridges attract lightning in the afternoon."
+    },
+    {
+      "id": "d24",
+      "url": "https://benchmark.atlas.invalid/docs/sleep",
+      "title": "Better Sleep Habits",
+      "description": "Simple routines that improve sleep quality and daytime energy.",
+      "content": "Sleep quality improves when you keep a regular bedtime and wake up at the same time every day. Dim the lights an hour before bed and keep the bedroom cool and dark. Avoid caffeine in the afternoon and put screens away before sleeping. A short walk in morning daylight helps set the body clock."
+    },
+    {
+      "id": "d25",
+      "url": "https://benchmark.atlas.invalid/docs/strength-training",
+      "title": "Strength Training for Beginners",
+      "description": "Learn squat, press and hinge patterns with steady progress.",
+      "content": "Strength training for beginners should focus on a few compound lifts such as the squat, press, deadlift and row. Train two or three times a week and add a little weight when all sets feel solid. Rest between sets so form stays clean. Soreness is normal at first, but sharp pain is a signal to stop."
+    },
+    {
+      "id": "d26",
+      "url": "https://benchmark.atlas.invalid/docs/git-branching",
+      "title": "Git Merge and Rebase",
+      "description": "When to merge branches and when to rewrite history with rebase.",
+      "content": "Git branches let you work on a feature without touching the main line. Merging keeps the full history and creates a merge commit with two parents. Rebasing replays your commits on top of another branch, producing a tidy line of history, but it rewrites commit ids. Never rebase commits that other people have already pulled."
+    },
+    {
+      "id": "d27",
+      "url": "https://benchmark.atlas.invalid/docs/docker",
+      "title": "Docker Images and Layers",
+      "description": "How container images share cached read-only layers.",
+      "content": "A Docker image is built from a Dockerfile as a stack of read-only layers. Each instruction that changes the filesystem creates a new layer, and unchanged layers are reused from the build cache. Containers add a thin writable layer on top. Keeping rarely changing dependencies in early layers makes builds much faster and images smaller."
+    },
+    {
+      "id": "d28",
+      "url": "https://benchmark.atlas.invalid/docs/semantic-search",
+      "title": "Semantic Search with Sentence Embeddings",
+      "description": "Vector similarity finds documents with related meaning, not only matching words.",
+      "content": "Semantic search encodes queries and documents as dense vectors with a sentence embedding model. Cosine similarity between the query vector and each document vector ranks documents even when they share no exact words with the query. Keyword search and vector search fail in different ways, so hybrid retrieval blends a BM25 score with a semantic similarity score. Embedding models run locally and need no paid API."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment and local data
+.env
+backend/data/
+data/*.db
+data/*.db-*
+*.sqlite
+*.sqlite3
+
+# Node / frontend
+node_modules/
+frontend/dist/
+dist/
+build/
+frontend/.vite/
+*.tsbuildinfo
+
+# Downloaded model caches
+.cache/
+backend/.cache/
+huggingface/
+models--*/
+*.safetensors
+*.onnx
+*.gguf
+
+# Benchmarks output and editor files
+benchmarks/results/*.json
+.DS_Store
+.idea/
+.vscode/
